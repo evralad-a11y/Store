@@ -1,0 +1,366 @@
+{
+  "entities": {
+    "AppEntry": {
+      "title": "AppEntry",
+      "description": "A mobile application and its associated APK release metadata in AppStore Pro.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the mobile application."
+        },
+        "developer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Publisher or studio name."
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z0-9_]+)+$",
+          "description": "Android package identifier."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Jeux",
+            "Productivité",
+            "Utilitaires",
+            "Musique & Audio",
+            "Sécurité",
+            "Réseaux Sociaux",
+            "Photographie"
+          ],
+          "description": "Primary storefront category."
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Short summary shown on app cards."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Full editorial description."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Semantic APK version string."
+        },
+        "minAndroid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Minimum supported Android version."
+        },
+        "apkFileName": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9._\\-]+\\.apk$",
+          "description": "Filename of the APK archive."
+        },
+        "apkUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Download endpoint or URL for the APK file."
+        },
+        "fileSizeMb": {
+          "type": "number",
+          "description": "APK file size in megabytes."
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "SHA-256 checksum of the APK file."
+        },
+        "iconUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Path or URL to the app icon artwork."
+        },
+        "screenshots": {
+          "type": "array",
+          "description": "List of screenshot image URLs for the Play Store gallery (max 8)."
+        },
+        "iconTheme": {
+          "type": "string",
+          "enum": ["emerald", "cobalt", "amber", "slate", "indigo", "rose"],
+          "description": "Fallback visual palette key for inline SVG app icons."
+        },
+        "changelog": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000,
+          "description": "Release notes for the current APK build."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the app is highlighted in the storefront hero."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the app is publicly visible for download."
+        },
+        "downloadsCount": {
+          "type": "number",
+          "description": "Total recorded downloads."
+        },
+        "ratingSum": {
+          "type": "number",
+          "description": "Cumulative sum of user star ratings."
+        },
+        "ratingCount": {
+          "type": "number",
+          "description": "Total number of user ratings."
+        },
+        "averageRating": {
+          "type": "number",
+          "description": "Mean user star rating (0-5)."
+        },
+        "commentsCount": {
+          "type": "number",
+          "description": "Total number of user comments."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who published the app."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp."
+        }
+      },
+      "required": [
+        "name",
+        "developer",
+        "packageName",
+        "category",
+        "tagline",
+        "description",
+        "version",
+        "minAndroid",
+        "apkFileName",
+        "apkUrl",
+        "fileSizeMb",
+        "sha256",
+        "iconUrl",
+        "iconTheme",
+        "changelog",
+        "featured",
+        "published",
+        "downloadsCount",
+        "ratingSum",
+        "ratingCount",
+        "averageRating",
+        "commentsCount",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppRating": {
+      "title": "AppRating",
+      "description": "A verified user's 1-5 star rating for a mobile application.",
+      "type": "object",
+      "properties": {
+        "appId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "score": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["appId", "userId", "userName", "score", "createdAt", "updatedAt"]
+    },
+    "AppComment": {
+      "title": "AppComment",
+      "description": "A verified user review and comment for a mobile application.",
+      "type": "object",
+      "properties": {
+        "appId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userPhotoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "text": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["appId", "userId", "userName", "userPhotoUrl", "text", "rating", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator marker document.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "grantedAt"]
+    },
+    "AppAnnouncement": {
+      "title": "AppAnnouncement",
+      "description": "Promotional or release announcement published by the administrator for applications.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "badge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "linkedAppId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "linkedAppName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "ctaLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "message",
+        "badge",
+        "imageUrl",
+        "linkedAppId",
+        "linkedAppName",
+        "ctaLabel",
+        "active",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/apps/{appId}": {
+      "schema": { "$ref": "#/entities/AppEntry" },
+      "description": "Catalog of mobile applications and APK packages."
+    },
+    "/apps/{appId}/ratings/{userId}": {
+      "schema": { "$ref": "#/entities/AppRating" },
+      "description": "Per-user star ratings keyed by user UID."
+    },
+    "/apps/{appId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/AppComment" },
+      "description": "User comments and reviews for each application."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AppAnnouncement" },
+      "description": "Promotional banners and application announcements published by admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup documents."
+    }
+  }
+}

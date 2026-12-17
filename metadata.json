@@ -1,0 +1,6 @@
+{
+  "name": "AppStore Pro",
+  "description": "Catalogue moderne d'applications mobiles et jeux Android avec classement par catégorie, notes, commentaires et espace administrateur APK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

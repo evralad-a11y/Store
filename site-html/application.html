@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppStore Pro — Fiche Application</title>
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' };
+      if (localStorage.getItem('appstore_pro_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body
+    data-page="detail"
+    class="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-[#01875F] selection:text-white min-h-screen flex flex-col"
+  >
+    <div id="file-protocol-warning" class="hidden bg-amber-50 dark:bg-amber-950/50 border-b border-amber-300 dark:border-amber-800 px-4 py-3 text-xs text-amber-900 dark:text-amber-200 text-center">
+      <strong>Mode fichier local détecté :</strong> ouvrez ce dossier via un serveur HTTP/HTTPS pour activer l’authentification Firebase et les notes en temps réel.
+    </div>
+
+    <header
+      id="site-header"
+      class="sticky top-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800"
+    ></header>
+
+    <main
+      id="detail-main"
+      class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
+    >
+      <div class="h-64 rounded-2xl bg-zinc-100 dark:bg-zinc-900 animate-pulse"></div>
+    </main>
+
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center overflow-hidden shrink-0 bg-[#01875F] w-6 h-6 rounded-md">
+            <img src="assets/logo.jpg" alt="Logo AppStore Pro" class="w-full h-full object-cover scale-[1.82]" />
+          </span>
+          <p>© 2026 AppStore Pro</p>
+        </div>
+        <a href="index.html" class="hover:underline">Retour au catalogue</a>
+      </div>
+    </footer>
+
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('file-protocol-warning').classList.remove('hidden');
+      }
+    </script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
